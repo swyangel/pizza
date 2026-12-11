@@ -19,3 +19,12 @@ O sistema permite que cada telefone utilize o cupom PIZZA10 apenas uma vez, conf
 O teste é de integração porque realiza requisições à API e verifica as respostas recebidas.
 
 Foram verificadas três situações: primeiro uso do cupom, tentativa de reutilização pelo mesmo telefone e utilização por outro telefone.
+## C4
+
+O teste E2E verifica a aplicação do cupom PIZZA10 em um pedido com duas pizzas de Quatro Queijos.
+
+O desconto de R$ 10,40 aparece corretamente na tela, mas o total apresentado é R$ 104,00, quando deveria ser R$ 93,60, conforme as regras R6, R7 e R11.
+
+O teste utiliza Playwright para simular a realização de um pedido pela interface e verificar os valores apresentados ao cliente.
+
+O resultado foi uma falha, indicando uma divergência entre o comportamento da aplicação e o esperado na especificação.
