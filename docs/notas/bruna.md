@@ -25,3 +25,9 @@
 - **Regras (R2 e R3):** O preço da pizza usa o sabor mais caro entre Calabresa e Portuguesa (R$ 48,00) somado aos R$ 8,00 da borda recheada, fechando em R$ 56,00.
 - **Nível (E2E):** Testa o sistema inteiro de ponta a ponta num navegador real via Playwright — interface HTML, JS do front-end, `localStorage`, navegação entre páginas e resposta da API (`/api/sabores` e `/api/orcamento`).
 - **Compatibilidade no Windows:** Usar `env: { PORT: "3100" }` no `playwright.config.js` evita o erro de sintaxe do `PORT=3100` no terminal do Windows e funciona em qualquer sistema operacional.
+
+## B1
+
+📌 Para guardar:
+- **Regra (R5):** O frete custa R$ 8,00 (`800` centavos) quando o subtotal fica abaixo de R$ 80,00.
+- **Valor-limite:** Testar `7999` (R$ 79,99) valida exatamente o último centavo antes da faixa de frete grátis.

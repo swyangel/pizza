@@ -38,7 +38,7 @@ Cada fluxo já tem um arquivo pronto em cada pasta: `montar-pizza` (A), `carrinh
 
 | # | Nível | O que testar | Regra | Resultado |
 | --- | --- | --- | --- | --- |
-| B1 | Unitário | `calcularFrete` com subtotal de R$ 79,99 é R$ 8,00 | R5 | |
+| B1 | Unitário | `calcularFrete` com subtotal de R$ 79,99 é R$ 8,00 | R5 | ✅|
 | B2 | Unitário | `calcularFrete` com subtotal de exatamente R$ 80,00 é zero | R5 | |
 | B3 | Integração | `POST /api/pedidos` com 11 pizzas devolve `400` | R4 | |
 | B4 | E2E | Com 2 pizzas de Quatro queijos no carrinho, a tela mostra "Frete grátis" e total R$ 104,00 | R5, R11 | |
