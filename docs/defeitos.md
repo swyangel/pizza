@@ -35,15 +35,28 @@ A severidade sempre vem com o **porquê**: quem é afetado, com que frequência 
 
 ---
 
-## DEF-01: <título curto: o que está errado, onde>
+## DEF-01: Cobrança indevida de frete para subtotal de exatamente R$ 80,00 em `calcularFrete`
 
 | Campo | Preenchimento |
 | --- | --- |
-| Item da checklist | <ex.: A1> |
-| Teste que expõe | <arquivo e nome do teste> |
-| Regra violada | <ex.: R2> |
-| Passos para reproduzir | 1. … 2. … 3. … |
-| Resultado esperado | <o que a regra manda> |
-| Resultado obtido | <o que o app fez> |
-| Evidência | <saída do teste, print ou resposta da API> |
-| Severidade | <crítica, alta, média ou baixa> e por quê |
+| Item da checklist | B2 |
+| Teste que expõe | `tests/unitario/carrinho-frete.test.js` — `B2: subtotal de exatamente R$ 80,00 tem frete grátis (R5)` |
+| Regra violada | R5 |
+| Passos para reproduzir | 1. Na raiz do projeto, execute `npx vitest run tests/unitario/carrinho-frete.test.js` (ou invoque `calcularFrete(8000)` diretamente em `src/regras.js`, onde `8000` equivale a R$ 80,00 em centavos). 2. Observe o valor de frete retornado pela função. |
+| Resultado esperado | Retornar `0` (frete grátis), já que a R5 define frete grátis para subtotal de R$ 80,00 **ou mais**. |
+| Resultado obtido | Retorna `800` (cobra R$ 8,00 de frete), porque `calcularFrete` usa `subtotal > FRETE_GRATIS_A_PARTIR_DE` em vez de `>=`. |
+| Evidência | `AssertionError: expected 800 to be +0 // Object.is equality (- Expected: 0 / + Received: 800)` |
+| Severidade | **Alta** — cobra R$ 8,00 indevidamente do cliente exatamente no valor mínimo anunciado para frete grátis, gerando erro financeiro direto no fechamento do pedido. |
+
+## DEF-02: API aceita pedidos com mais de 10 pizzas em `POST /api/pedidos`
+
+| Campo | Preenchimento |
+| --- | --- |
+| Item da checklist | B3 |
+| Teste que expõe | `tests/integracao/carrinho-frete.test.js` — `B3: POST /api/pedidos com 11 pizzas devolve 400 (R4)` |
+| Regra violada | R4 |
+| Passos para reproduzir | 1. Na raiz do projeto, execute `npx vitest run tests/integracao/carrinho-frete.test.js` (ou envie um `POST /api/pedidos` com `telefone: "51999999999"` e 11 pizzas válidas `{ "sabores": [1], "borda": false }`). 2. Observe o status HTTP retornado pela API. |
+| Resultado esperado | A API rejeitar o pedido e retornar status HTTP `400`, pois a R4 limita o pedido de 1 a 10 pizzas. |
+| Resultado obtido | A API aceita a requisição, cria o pedido e retorna status HTTP `201`. |
+| Evidência | `AssertionError: expected 201 to be 400 // Object.is equality (- Expected: 400 / + Received: 201)` |
+| Severidade | **Média** — não impede pedidos válidos nem calcula valores errados, mas permite criar pedidos acima da capacidade operacional da cozinha e deixa a API sem validação de limite superior. |
