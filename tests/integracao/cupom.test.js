@@ -8,6 +8,17 @@ describe("Fluxo C: Cupom (integração)", () => {
     app = criarApp();
   });
 
-  test.todo("C2: POST /api/pedidos com o cupom PIZZA50 devolve 400 (R7)");
+  test("C2: POST /api/pedidos com o cupom PIZZA50 devolve 400", async () => {
+    const res = await request(app)
+      .post("/api/pedidos")
+      .send({
+        telefone: "51999990000",
+        pizzas: [{ sabores: [1], borda: false }],
+        cupom: "PIZZA50",
+      });
+
+    expect(res.status).toBe(400);
+  });
+
   test.todo("C3: o mesmo telefone não usa PIZZA10 duas vezes; outro telefone usa (R8)");
 });
