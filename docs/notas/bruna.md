@@ -38,3 +38,10 @@
 - **Regra (R5):** O frete deve ser grátis quando o subtotal for de R$ 80,00 **ou mais** (`>= 8000` centavos).
 - **Bug encontrado (`src/regras.js`):** A função `calcularFrete` compara com `subtotal > FRETE_GRATIS_A_PARTIR_DE` em vez de `>=`. Para exatamente `8000` (R$ 80,00), devolveu `800` (R$ 8,00) em vez de `0`.
 - **Valor-limite:** Esse tipo de erro (*off-by-one*) não aparece com valores abaixo ou acima do limite — só é pego testando exatamente a fronteira (`8000`).
+
+## B3
+
+📌 Para guardar:
+- **Regra (R4):** Um pedido pode ter no máximo 10 pizzas; acima disso a API deve rejeitar com HTTP `400`.
+- **Bug encontrado (`POST /api/pedidos`):** Ao enviar 11 pizzas válidas com telefone válido, a API aceitou o pedido e devolveu `201` em vez de `400`.
+- **Isolamento no teste:** Enviar telefone válido e pizzas válidas (1 sabor cada) garante que a falha vem especificamente da falta de validação do limite máximo de pizzas.
