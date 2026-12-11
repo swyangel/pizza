@@ -28,3 +28,10 @@ O desconto de R$ 10,40 aparece corretamente na tela, mas o total apresentado é 
 O teste utiliza Playwright para simular a realização de um pedido pela interface e verificar os valores apresentados ao cliente.
 
 O resultado foi uma falha, indicando uma divergência entre o comportamento da aplicação e o esperado na especificação.
+## D1
+
+O teste verifica se os status de um pedido seguem a sequência recebido, preparando, saiu e entregue, conforme a regra R9.
+
+É um teste unitário porque verifica diretamente a função proximoStatus(), sem precisar executar a aplicação inteira.
+
+Foram verificadas as três transições possíveis entre os status.
