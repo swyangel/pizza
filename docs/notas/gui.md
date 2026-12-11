@@ -35,3 +35,10 @@ O teste verifica se os status de um pedido seguem a sequência recebido, prepara
 É um teste unitário porque verifica diretamente a função proximoStatus(), sem precisar executar a aplicação inteira.
 
 Foram verificadas as três transições possíveis entre os status.
+## D2
+
+O teste verifica se um pedido com status recebido pode ser cancelado, conforme a regra R10.
+
+É um teste de integração porque realiza uma requisição para criar o pedido e outra para cancelá-lo, verificando as respostas da API.
+
+O resultado foi aprovado: o cancelamento retornou HTTP 200 e o status do pedido passou para cancelado.
