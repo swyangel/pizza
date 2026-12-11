@@ -14,11 +14,41 @@ describe("Fluxo C: Cupom (integração)", () => {
       .send({
         telefone: "51999990000",
         pizzas: [{ sabores: [1], borda: false }],
-        cupom: "PIZZA50",
+        cupom: "PIZZA50", 
       });
 
     expect(res.status).toBe(400);
   });
 
-  test.todo("C3: o mesmo telefone não usa PIZZA10 duas vezes; outro telefone usa (R8)");
+  test("C3: o mesmo telefone não usa PIZZA10 duas vezes; outro telefone pode usar", async () => {
+  const primeiroPedido = await request(app)
+    .post("/api/pedidos")
+    .send({
+      telefone: "51999990000",
+      pizzas: [{ sabores: [1], borda: false }],
+      cupom: "PIZZA10",
+    });
+
+  expect(primeiroPedido.status).toBe(201);
+
+  const segundoPedido = await request(app)
+    .post("/api/pedidos")
+    .send({
+      telefone: "51999990000",
+      pizzas: [{ sabores: [1], borda: false }],
+      cupom: "PIZZA10",
+    });
+
+  expect(segundoPedido.status).toBe(409);
+
+  const pedidoOutroTelefone = await request(app)
+    .post("/api/pedidos")
+    .send({
+      telefone: "51988880000",
+      pizzas: [{ sabores: [1], borda: false }],
+      cupom: "PIZZA10",
+    });
+
+  expect(pedidoOutroTelefone.status).toBe(201);
+});
 });

@@ -12,3 +12,10 @@ O sistema deve recusar cupons inexistentes, retornando HTTP 400, conforme a regr
 O teste é de integração porque realiza uma requisição à API utilizando Supertest e verifica a resposta.
 
 A técnica utilizada é verificar o código HTTP retornado pela requisição.
+## C3
+
+O sistema permite que cada telefone utilize o cupom PIZZA10 apenas uma vez, conforme a regra R8.
+
+O teste é de integração porque realiza requisições à API e verifica as respostas recebidas.
+
+Foram verificadas três situações: primeiro uso do cupom, tentativa de reutilização pelo mesmo telefone e utilização por outro telefone.
