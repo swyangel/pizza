@@ -6,5 +6,7 @@ describe("Fluxo B: Carrinho e frete (unitário)", () => {
     expect(calcularFrete(7999)).toBe(800);
   });
 
-  test.todo("B2: subtotal de exatamente R$ 80,00 tem frete grátis (R5)");
+  test("B2: subtotal de exatamente R$ 80,00 tem frete grátis (R5)", () => {
+    expect(calcularFrete(8000)).toBe(0);
+  });
 });

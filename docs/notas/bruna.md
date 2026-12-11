@@ -31,3 +31,10 @@
 📌 Para guardar:
 - **Regra (R5):** O frete custa R$ 8,00 (`800` centavos) quando o subtotal fica abaixo de R$ 80,00.
 - **Valor-limite:** Testar `7999` (R$ 79,99) valida exatamente o último centavo antes da faixa de frete grátis.
+
+## B2
+
+📌 Para guardar:
+- **Regra (R5):** O frete deve ser grátis quando o subtotal for de R$ 80,00 **ou mais** (`>= 8000` centavos).
+- **Bug encontrado (`src/regras.js`):** A função `calcularFrete` compara com `subtotal > FRETE_GRATIS_A_PARTIR_DE` em vez de `>=`. Para exatamente `8000` (R$ 80,00), devolveu `800` (R$ 8,00) em vez de `0`.
+- **Valor-limite:** Esse tipo de erro (*off-by-one*) não aparece com valores abaixo ou acima do limite — só é pego testando exatamente a fronteira (`8000`).
