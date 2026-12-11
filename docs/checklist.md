@@ -29,7 +29,7 @@ Cada fluxo já tem um arquivo pronto em cada pasta: `montar-pizza` (A), `carrinh
 
 | # | Nível | O que testar | Regra | Resultado |
 | --- | --- | --- | --- | --- |
-| A1 | Unitário | `precoDaPizza` de Muçarela + Quatro queijos é R$ 52,00, e de Muçarela + Calabresa + Margherita é R$ 44,00 | R2 | |
+| A1 | Unitário | `precoDaPizza` de Muçarela + Quatro queijos é R$ 52,00, e de Muçarela + Calabresa + Margherita é R$ 44,00 | R2 |✅ |
 | A2 | Unitário | Valor-limite de `pizzaValida`: 0 sabores → `false`; 1 sabor → `true`; 3 sabores → `true`; 4 sabores → `false` | R1 | |
 | A3 | Integração | `POST /api/pedidos` com uma pizza de 4 sabores devolve `400` | R1 | |
 | A4 | E2E | Montar Calabresa + Portuguesa com borda; no carrinho a pizza aparece a R$ 56,00 | R2, R3 | |
