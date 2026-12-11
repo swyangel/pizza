@@ -42,3 +42,10 @@ O teste verifica se um pedido com status recebido pode ser cancelado, conforme a
 É um teste de integração porque realiza uma requisição para criar o pedido e outra para cancelá-lo, verificando as respostas da API.
 
 O resultado foi aprovado: o cancelamento retornou HTTP 200 e o status do pedido passou para cancelado.
+## D3
+
+O teste verifica se um pedido que já saiu para entrega pode ser cancelado, conforme a regra R10.
+
+É um teste de integração porque cria um pedido, avança seu status pela API e tenta realizar o cancelamento.
+
+O resultado foi uma falha: a API retornou HTTP 200, quando deveria retornar HTTP 409. Isso indica que a aplicação está permitindo cancelar pedidos que já saíram para entrega.
