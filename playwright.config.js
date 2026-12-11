@@ -8,8 +8,11 @@ export default defineConfig({
   use: { baseURL: "http://localhost:3100", actionTimeout: 3_000 },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "PORT=3100 npm start",
+    command: "npm start",
     url: "http://localhost:3100",
     reuseExistingServer: false,
+    env: {
+      PORT: "3100",
+    },
   },
 });

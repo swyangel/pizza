@@ -18,3 +18,10 @@
 - **Regra (R1):** A API deve rejeitar com status HTTP `400` um pedido cuja pizza tenha 4 sabores.
 - **Nível (Integração):** Testa a rota `POST /api/pedidos` junto com a validação de negócio via `supertest`, sem abrir navegador.
 - **Cuidado no payload:** Enviar `telefone` válido no corpo da requisição garante que o `400` veio da violação da R1 e não de outro campo obrigatório ausente.
+
+## A4
+
+📌 Para guardar:
+- **Regras (R2 e R3):** O preço da pizza usa o sabor mais caro entre Calabresa e Portuguesa (R$ 48,00) somado aos R$ 8,00 da borda recheada, fechando em R$ 56,00.
+- **Nível (E2E):** Testa o sistema inteiro de ponta a ponta num navegador real via Playwright — interface HTML, JS do front-end, `localStorage`, navegação entre páginas e resposta da API (`/api/sabores` e `/api/orcamento`).
+- **Compatibilidade no Windows:** Usar `env: { PORT: "3100" }` no `playwright.config.js` evita o erro de sintaxe do `PORT=3100` no terminal do Windows e funciona em qualquer sistema operacional.
