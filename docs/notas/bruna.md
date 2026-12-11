@@ -12,3 +12,9 @@
 - **Nível (Unitário):** Testa a função pura `pizzaValida` de forma isolada, sem depender de rotas da API ou telas.
 - **Técnica (Valor-limite):** Testa exatamente as fronteiras válidas (1 e 3) e os vizinhos inválidos (0 e 4), onde erros de comparação costumam acontecer.
 
+## A3
+
+📌 Para guardar:
+- **Regra (R1):** A API deve rejeitar com status HTTP `400` um pedido cuja pizza tenha 4 sabores.
+- **Nível (Integração):** Testa a rota `POST /api/pedidos` junto com a validação de negócio via `supertest`, sem abrir navegador.
+- **Cuidado no payload:** Enviar `telefone` válido no corpo da requisição garante que o `400` veio da violação da R1 e não de outro campo obrigatório ausente.
