@@ -47,7 +47,7 @@ Cada fluxo já tem um arquivo pronto em cada pasta: `montar-pizza` (A), `carrinh
 
 | # | Nível | O que testar | Regra | Resultado |
 | --- | --- | --- | --- | --- |
-| C1 | Unitário | `calcularDesconto("PIZZA10", 9000)` é R$ 9,00 | R7 | |
+| C1 | Unitário | `calcularDesconto("PIZZA10", 9000)` é R$ 9,00 | R7 | ✅ |
 | C2 | Integração | `POST /api/pedidos` com o cupom `PIZZA50` devolve `400` | R7 | |
 | C3 | Integração | O mesmo telefone usa `PIZZA10` duas vezes: a 2ª devolve `409`; outro telefone com `PIZZA10` devolve `201` | R8 | |
 | C4 | E2E | Pedido de 2 Quatro queijos com `PIZZA10`: a tela do pedido mostra desconto de R$ 10,40 e total R$ 93,60 | R6, R7, R11 | |
