@@ -45,3 +45,9 @@
 - **Regra (R4):** Um pedido pode ter no máximo 10 pizzas; acima disso a API deve rejeitar com HTTP `400`.
 - **Bug encontrado (`POST /api/pedidos`):** Ao enviar 11 pizzas válidas com telefone válido, a API aceitou o pedido e devolveu `201` em vez de `400`.
 - **Isolamento no teste:** Enviar telefone válido e pizzas válidas (1 sabor cada) garante que a falha vem especificamente da falta de validação do limite máximo de pizzas.
+
+## B4
+
+📌 Para guardar:
+- **Regras (R5 e R11):** Com 2 pizzas de Quatro queijos (subtotal de R$ 104,00, acima de R$ 80,00), a tela do carrinho mostra "Frete grátis" e total de R$ 104,00, refletindo exatamente o cálculo da API.
+- **Relação com o B2:** Como `10400 > 8000` é verdadeiro mesmo com o bug do `>` no lugar de `>=`, o E2E passou normalmente — mostrando por que o teste unitário de valor-limite (B2) foi essencial para expor o erro.
